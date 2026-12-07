@@ -110,8 +110,18 @@ $('cp').onclick=async()=>{
   const r=document.createRange();r.selectNodeContents($('oc'));const s=getSelection();s.removeAllRanges();s.addRange(r);
   try{document.execCommand('copy');toast('Código copiado')}catch(x){toast('Selecione e copie o código')}}};
 async function save(name,data){
- try{const d=await claude.use('downloads');if(!d){toast('Download indisponível aqui');return}
-  await d.save({filename:name,data});toast('Arquivo pronto')}catch(e){if(e&&e.code!=='declined')toast('Não foi possível salvar')}}
+ if(window.claude&&claude.use){
+  try{const d=await claude.use('downloads');if(d){await d.save({filename:name,data});toast('Arquivo pronto');return}}catch(e){if(e&&e.code==='declined')return}}
+ try{
+  const ty=name.endsWith('.pdf')?'application/pdf':'text/html';
+  const blob=data instanceof Blob?data:new Blob([data],{type:ty+';charset=utf-8'});
+  if(/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare){
+   const file=new File([blob],name,{type:ty});
+   if(navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});return}catch(e){if(e&&e.name==='AbortError')return}}}
+  const u=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=u;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),10000);toast('Arquivo baixado')
+ }catch(e){toast('Não foi possível salvar')}}
 const fname=(ext)=>'pix-'+(cur.f.tx||cur.f.rf||'cobranca').replace(/[^\w-]+/g,'-').slice(0,30)+'.'+ext;
 $('pdf').onclick=()=>{
  if(!window.jspdf){toast('PDF indisponível');return}
