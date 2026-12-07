@@ -4,6 +4,10 @@ Página única em HTML para gerar cobranças Pix com **QR Code** e **Pix Copia e
 
 Pensado para quem vende pela internet e precisa gerar cobranças rápidas, direto na própria chave Pix, sem intermediários.
 
+## Acesso
+
+https://rubenbruno89.github.io/pix_adm/
+
 ## Recursos
 
 - Geração do código Pix (BR Code) no padrão do Banco Central, com cálculo do CRC16
@@ -53,3 +57,4 @@ No celular, salvar o PDF ou a página abre a folha de compartilhamento, e você 
 - HTML, CSS e JavaScript em um único arquivo
 - [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4, para o QR Code
 - [jsPDF](https://github.com/parallax/jsPDF) 2.5.1, para o PDF
+- 
